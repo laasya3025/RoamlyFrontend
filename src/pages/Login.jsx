@@ -1,110 +1,276 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import roamlyLogo from "../assets/roamm.png";
 
 function Login() {
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
-
-    // Later you can add login validation here
-
     navigate("/preferences");
   };
 
+  const placeholderStyle = `
+    input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+  `;
+
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.heading}>Login</h2>
+    <div
+  style={{
+    minHeight: "100vh",
+    backgroundImage:
+      "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images3.alphacoders.com/866/thumb-1920-86669.jpg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+    backgroundAttachment: "fixed",
+  }}
+    >
+      <style>{placeholderStyle}</style>
 
-        <form onSubmit={handleLogin}>
-          <div style={styles.inputGroup}>
-            <label>Email</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              style={styles.input}
-              required
-            />
-          </div>
+      {/* Navbar */}
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "18px 50px",
+          background: "rgba(255,255,255,0.12)",
+          backdropFilter: "blur(10px)",
+          borderBottom: "1px solid rgba(255,255,255,0.2)",
+          position: "sticky",
+          top: 0,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <img
+  src={roamlyLogo}
+  alt="Roamly Logo"
+  style={{
+    width: "50px",
+    height: "50px",
+    objectFit: "contain",
+  }}
+/>
 
-          <div style={styles.inputGroup}>
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              style={styles.input}
-              required
-            />
-          </div>
+          <h1
+            style={{
+              margin: 0,
+              color: "#ffffff",
+              fontSize: "32px",
+              fontWeight: "700",
+            }}
+          >
+            Roamly
+          </h1>
+        </div>
 
-          <button type="submit" style={styles.button}>
-            Login
-          </button>
-        </form>
+      <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+  }}
+>
+  <span
+    style={{
+      color: "#60a5fa",
+      textDecoration: "underline",
+      fontWeight: "700",
+      fontSize: "16px",
+    }}
+  >
+    Login
+  </span>
 
-        <p style={styles.text}>
-          Don't have an account?{" "}
-          <Link to="/signup" style={styles.link}>
-            Sign Up
-          </Link>
-        </p>
+  <span
+    style={{
+      color: "#ffffff",
+      fontWeight: "500",
+      fontSize: "16px",
+    }}
+  >
+    /
+  </span>
+
+  <Link
+    to="/signup"
+    style={{
+      color: "#ffffff",
+      textDecoration: "underline",
+      fontWeight: "600",
+      fontSize: "16px",
+    }}
+  >
+    Sign Up
+  </Link>
+</div>
+      </nav>
+
+      {/* Login Section */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "calc(100vh - 82px)",
+          padding: "20px",
+        }}
+      >
+        <div
+          style={{
+            width: "420px",
+            background: "rgba(255,255,255,0.15)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            padding: "40px",
+            borderRadius: "24px",
+            border: "1px solid rgba(255,255,255,0.2)",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+          }}
+        >
+          <h2
+            style={{
+              textAlign: "center",
+              marginBottom: "10px",
+              color: "#ffffff",
+            }}
+          >
+            Welcome Back
+          </h2>
+
+          <p
+            style={{
+              textAlign: "center",
+              color: "rgba(255,255,255,0.85)",
+              marginBottom: "30px",
+            }}
+          >
+            Login to continue
+          </p>
+
+          <form onSubmit={handleLogin}>
+            <div style={{ marginBottom: "18px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  color: "#ffffff",
+                  fontWeight: "500",
+                }}
+              >
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                placeholder="Enter your email"
+                required
+                style={styles.input}
+              />
+            </div>
+
+            <div style={{ marginBottom: "10px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  color: "#ffffff",
+                  fontWeight: "500",
+                }}
+              >
+                Password
+              </label>
+
+              <input
+                type="password"
+                placeholder="Enter your password"
+                required
+                style={styles.input}
+              />
+            </div>
+
+            <div
+              style={{
+                textAlign: "right",
+                marginBottom: "25px",
+              }}
+            >
+              <a
+                href="#"
+                style={{
+                  textDecoration: "none",
+                  color: "#93c5fd",
+                  fontSize: "14px",
+                }}
+              >
+                Forgot Password?
+              </a>
+            </div>
+
+            <button
+              type="submit"
+              style={{
+                width: "100%",
+                padding: "14px",
+                background: "#2563eb",
+                color: "#fff",
+                border: "none",
+                borderRadius: "12px",
+                cursor: "pointer",
+                fontSize: "16px",
+                fontWeight: "600",
+              }}
+            >
+              Login
+            </button>
+          </form>
+
+          <p
+            style={{
+              textAlign: "center",
+              marginTop: "25px",
+              color: "#ffffff",
+            }}
+          >
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              style={{
+                color: "#60a5fa",
+                textDecoration: "none",
+                fontWeight: "600",
+              }}
+            >
+              Sign Up
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
 const styles = {
-  container: {
-    height: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#f4f6f9",
-  },
-  card: {
-    width: "350px",
-    padding: "30px",
-    background: "#fff",
-    borderRadius: "12px",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-  },
-  heading: {
-    textAlign: "center",
-    marginBottom: "20px",
-    color: "#333",
-  },
-  inputGroup: {
-    marginBottom: "15px",
-    display: "flex",
-    flexDirection: "column",
-  },
   input: {
-    padding: "10px",
-    marginTop: "5px",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    outline: "none",
-  },
-  button: {
     width: "100%",
-    padding: "12px",
-    background: "#007bff",
+    padding: "14px",
+    border: "1px solid rgba(255,255,255,0.25)",
+    borderRadius: "12px",
+    fontSize: "15px",
+    outline: "none",
+    boxSizing: "border-box",
+    background: "rgba(255,255,255,0.12)",
     color: "#fff",
-    border: "none",
-    borderRadius: "6px",
-    cursor: "pointer",
-    fontSize: "16px",
-    fontWeight: "bold",
-  },
-  text: {
-    textAlign: "center",
-    marginTop: "15px",
-  },
-  link: {
-    color: "#007bff",
-    textDecoration: "none",
-    fontWeight: "bold",
+    backdropFilter: "blur(10px)",
   },
 };
 

@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import roamlyLogo from "../assets/roamm.png";
+
 
 function Signup() {
   const navigate = useNavigate();
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [success, setSuccess] = useState(false);
 
   const hasUpperCase = /[A-Z]/.test(password);
   const hasLowerCase = /[a-z]/.test(password);
@@ -23,211 +24,365 @@ function Signup() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!isPasswordValid) {
-      return;
-    }
+    if (!isPasswordValid) return;
 
-    if (password !== confirmPassword) {
-      return;
-    }
+    if (password !== confirmPassword) return;
 
-    setSuccess(true);
-
-    setTimeout(() => {
-      navigate("/login");
-    }, 2000);
+    navigate("/login");
   };
 
+  const placeholderStyle = `
+    input::placeholder{
+      color: rgba(255,255,255,0.7);
+    }
+  `;
+
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.heading}>Create Account</h2>
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundImage:
+          "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images3.alphacoders.com/866/thumb-1920-86669.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <style>{placeholderStyle}</style>
 
-        <form onSubmit={handleSubmit}>
-          <div style={styles.inputGroup}>
-            <label>Full Name</label>
-            <input
-              type="text"
-              placeholder="Enter your full name"
-              style={styles.input}
-              required
-            />
-          </div>
+      {/* Navbar */}
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "18px 50px",
+          background: "rgba(255,255,255,0.12)",
+          backdropFilter: "blur(10px)",
+          borderBottom: "1px solid rgba(255,255,255,0.2)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+         <img
+  src={roamlyLogo}
+  alt="Roamly Logo"
+  style={{
+    width: "50px",
+    height: "50px",
+    objectFit: "contain",
+  }}
+/>
 
-          <div style={styles.inputGroup}>
-            <label>Email Address</label>
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              style={styles.input}
-              required
-            />
-          </div>
+          <h1
+            style={{
+              margin: 0,
+              color: "#ffffff",
+              fontSize: "32px",
+              fontWeight: "700",
+            }}
+          >
+            Roamly
+          </h1>
+        </div>
 
-          <div style={styles.inputGroup}>
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Create a secure password"
-              style={styles.input}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+<div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+  }}
+>
+  <Link
+    to="/login"
+    style={{
+      color: "#ffffff",
+      textDecoration: "underline",
+      fontWeight: "600",
+      fontSize: "16px",
+    }}
+  >
+    Login
+  </Link>
 
-            {password && (
-              <div style={styles.validationBox}>
-                <p style={{ color: hasUpperCase ? "green" : "red" }}>
-                  {hasUpperCase ? "✓" : "✗"} Contains an uppercase letter
-                </p>
+  <span
+    style={{
+      color: "#ffffff",
+      fontWeight: "500",
+      fontSize: "16px",
+    }}
+  >
+    /
+  </span>
 
-                <p style={{ color: hasLowerCase ? "green" : "red" }}>
-                  {hasLowerCase ? "✓" : "✗"} Contains a lowercase letter
-                </p>
+  <span
+    style={{
+      color: "#60a5fa",
+      textDecoration: "underline",
+      fontWeight: "700",
+      fontSize: "16px",
+    }}
+  >
+    Sign Up
+  </span>
+</div>
+      </nav>
 
-                <p style={{ color: hasNumber ? "green" : "red" }}>
-                  {hasNumber ? "✓" : "✗"} Contains a numeric digit
-                </p>
+      {/* Signup Card */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "calc(100vh - 82px)",
+          padding: "20px",
+        }}
+      >
+        <div
+          style={{
+            width: "480px",
+            background: "rgba(255,255,255,0.15)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            padding: "40px",
+            borderRadius: "24px",
+            border: "1px solid rgba(255,255,255,0.2)",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+          }}
+        >
+          <h2
+            style={{
+              textAlign: "center",
+              color: "#ffffff",
+              marginBottom: "10px",
+            }}
+          >
+            Create Account
+          </h2>
 
-                <p style={{ color: hasSpecialChar ? "green" : "red" }}>
-                  {hasSpecialChar ? "✓" : "✗"} Contains a special character
-                </p>
+          <p
+            style={{
+              textAlign: "center",
+              color: "rgba(255,255,255,0.85)",
+              marginBottom: "30px",
+            }}
+          >
+            Join Roamly and start planning smarter trips
+          </p>
 
-                <p
+          <form onSubmit={handleSubmit}>
+            {/* Full Name */}
+            <div style={{ marginBottom: "18px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  fontWeight: "500",
+                  color: "#fff",
+                }}
+              >
+                Full Name
+              </label>
+
+              <input
+                type="text"
+                placeholder="Enter your full name"
+                required
+                style={styles.input}
+              />
+            </div>
+
+            {/* Email */}
+            <div style={{ marginBottom: "18px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  fontWeight: "500",
+                  color: "#fff",
+                }}
+              >
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                placeholder="Enter your email"
+                required
+                style={styles.input}
+              />
+            </div>
+
+            {/* Password */}
+            <div style={{ marginBottom: "18px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  fontWeight: "500",
+                  color: "#fff",
+                }}
+              >
+                Password
+              </label>
+
+              <input
+                type="password"
+                placeholder="Create password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                style={styles.input}
+              />
+
+              {password && (
+                <div
                   style={{
-                    color: password.length >= 8 ? "green" : "red",
+                    marginTop: "12px",
+                    fontSize: "13px",
+                    lineHeight: "1.8",
                   }}
                 >
-                  {password.length >= 8 ? "✓" : "✗"} Contains at least 8
-                  characters
-                </p>
-              </div>
-            )}
-          </div>
+                  <div style={{ color: hasUpperCase ? "#4ade80" : "#f87171" }}>
+                    {hasUpperCase ? "✓" : "✗"} Uppercase Letter
+                  </div>
 
-          <div style={styles.inputGroup}>
-            <label>Confirm Password</label>
-            <input
-              type="password"
-              placeholder="Re-enter your password"
-              style={styles.input}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-            />
+                  <div style={{ color: hasLowerCase ? "#4ade80" : "#f87171" }}>
+                    {hasLowerCase ? "✓" : "✗"} Lowercase Letter
+                  </div>
 
-            {confirmPassword && password !== confirmPassword && (
-              <p style={styles.error}>
-                Password confirmation does not match.
-              </p>
-            )}
+                  <div style={{ color: hasNumber ? "#4ade80" : "#f87171" }}>
+                    {hasNumber ? "✓" : "✗"} Number
+                  </div>
 
-            {confirmPassword &&
-              password === confirmPassword &&
-              confirmPassword.length > 0 && (
-                <p style={styles.success}>
-                  ✓ Passwords match successfully.
+                  <div
+                    style={{
+                      color: hasSpecialChar ? "#4ade80" : "#f87171",
+                    }}
+                  >
+                    {hasSpecialChar ? "✓" : "✗"} Special Character
+                  </div>
+
+                  <div
+                    style={{
+                      color:
+                        password.length >= 8 ? "#4ade80" : "#f87171",
+                    }}
+                  >
+                    {password.length >= 8 ? "✓" : "✗"} Minimum 8 Characters
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Confirm Password */}
+            <div style={{ marginBottom: "20px" }}>
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  fontWeight: "500",
+                  color: "#fff",
+                }}
+              >
+                Confirm Password
+              </label>
+
+              <input
+                type="password"
+                placeholder="Confirm password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+                style={styles.input}
+              />
+
+              {confirmPassword && password !== confirmPassword && (
+                <p
+                  style={{
+                    color: "#f87171",
+                    marginTop: "8px",
+                    fontSize: "13px",
+                  }}
+                >
+                  Passwords do not match
                 </p>
               )}
-          </div>
 
-          {success && (
-            <p style={styles.accountSuccess}>
-              ✓ Account created successfully! Redirecting to login...
-            </p>
-          )}
+              {confirmPassword && password === confirmPassword && (
+                <p
+                  style={{
+                    color: "#4ade80",
+                    marginTop: "8px",
+                    fontSize: "13px",
+                  }}
+                >
+                  ✓ Passwords match
+                </p>
+              )}
+            </div>
 
-          <button type="submit" style={styles.button}>
-            Sign Up
-          </button>
-        </form>
+            <button
+              type="submit"
+              style={{
+                width: "100%",
+                padding: "14px",
+                background: "#2563eb",
+                color: "#fff",
+                border: "none",
+                borderRadius: "12px",
+                cursor: "pointer",
+                fontSize: "16px",
+                fontWeight: "600",
+              }}
+            >
+              Create Account
+            </button>
+          </form>
 
-        <p style={styles.text}>
-          Already have an account?{" "}
-          <Link to="/login" style={styles.link}>
-            Login
-          </Link>
-        </p>
+          <p
+            style={{
+              textAlign: "center",
+              marginTop: "25px",
+              color: "#fff",
+            }}
+          >
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              style={{
+                color: "#60a5fa",
+                textDecoration: "none",
+                fontWeight: "600",
+              }}
+            >
+              Login
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
 const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#f4f7fc",
-  },
-  card: {
-    width: "400px",
-    background: "#fff",
-    padding: "30px",
-    borderRadius: "15px",
-    boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-  },
-  heading: {
-    textAlign: "center",
-    marginBottom: "25px",
-    color: "#333",
-  },
-  inputGroup: {
-    display: "flex",
-    flexDirection: "column",
-    marginBottom: "15px",
-  },
   input: {
-    padding: "12px",
-    border: "1px solid #ccc",
-    borderRadius: "8px",
-    marginTop: "5px",
-    fontSize: "14px",
-    outline: "none",
-  },
-  validationBox: {
-    marginTop: "8px",
-    fontSize: "13px",
-    lineHeight: "1.6",
-  },
-  button: {
     width: "100%",
-    padding: "12px",
-    backgroundColor: "#007bff",
+    padding: "14px",
+    border: "1px solid rgba(255,255,255,0.25)",
+    borderRadius: "12px",
+    fontSize: "15px",
+    outline: "none",
+    boxSizing: "border-box",
+    background: "rgba(255,255,255,0.12)",
     color: "#fff",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontSize: "16px",
-    fontWeight: "bold",
-    marginTop: "10px",
-  },
-  text: {
-    textAlign: "center",
-    marginTop: "15px",
-  },
-  link: {
-    color: "#007bff",
-    textDecoration: "none",
-    fontWeight: "bold",
-  },
-  error: {
-    color: "red",
-    fontSize: "13px",
-    marginTop: "5px",
-  },
-  success: {
-    color: "green",
-    fontSize: "13px",
-    marginTop: "5px",
-  },
-  accountSuccess: {
-    color: "green",
-    fontSize: "14px",
-    textAlign: "center",
-    marginBottom: "10px",
-    fontWeight: "500",
+    backdropFilter: "blur(10px)",
   },
 };
 
